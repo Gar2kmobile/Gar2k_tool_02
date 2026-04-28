@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gar2k TOOL</title>
+
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: sans-serif;
+  color: gold;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== 背景 ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: url("icon.png") center/cover no-repeat;
+  filter: blur(30px);
+  transform: scale(1.2);
+
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: url("bg.jpg") center/contain no-repeat;
+
+  z-index: -1;
+}
+
+/* ===== タイトル ===== */
+h1 {
+  text-align: center;
+  margin: 12px;
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-weight: 900;
+
+  color: black;
+  text-shadow:
+    0 0 5px gold,
+    0 0 10px gold,
+    0 0 20px rgba(255,215,0,0.6);
+}
+
+/* ===== レイアウト ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== パネル ===== */
+.panel {
+  background: rgba(0,0,0,0.6);
+  border: 2px solid gold;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== 色 ===== */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 40px);
+  gap: 10px;
+}
+
+.color {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid gold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.color:hover {
+  transform: scale(1.1);
+}
+
+/* ===== グリッド ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  width: 92vw;
+  max-width: 520px;
+}
+
+/* ===== カード ===== */
+.card {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #222, #000);
+  border: 2px solid gold;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* ペア */
+.highlight {
+  box-shadow: 0 0 18px white;
+}
+
+/* ボタン */
+button {
+  margin-top: 10px;
+  padding: 6px 15px;
+  background: black;
+  color: gold;
+  border: 1px solid gold;
+  border-radius: 6px;
+}
+
+/* ===== SNS ===== */
+.social {
+  margin-top: 25px;
+  text-align: center;
+}
+
+/* ★ 統一タイトル */
+.link-title {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+
+  color: black;
+  text-shadow:
+    0 0 5px gold,
+    0 0 10px gold;
+}
+
+/* ボタン */
+.social a {
+  display: inline-block;
+  margin: 6px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid gold;
+  transition: 0.25s;
+}
+
+/* YouTube */
+.yt {
+  color: white;
+  background: linear-gradient(45deg, #ff0000, #aa0000);
+}
+
+/* TikTok */
+.tt {
+  color: white;
+  background: linear-gradient(45deg, #00f2ea, #ff0050);
+}
+
+/* ホバー */
+.social a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gar2k TOOL</h1>
+
+<div class="container">
+
+  <div class="panel">
+    <div class="palette" id="palette"></div>
+    <button onclick="resetGrid()">リセット</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <!-- SNS -->
+  <div class="social">
+    <div class="link-title">GAR2K CHANNEL LINK</div>
+
+    <a class="yt"
+       href="https://www.youtube.com/@%E3%81%8C%E3%81%81%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB"
+       target="_blank">▶ YouTube</a>
+
+    <a class="tt"
+       href="https://www.tiktok.com/@eee_ggg_tt"
+       target="_blank">♫ TikTok</a>
+  </div>
+
+</div>
+
+<script>
+const colors = [
+  "red","blue","yellow","green",
+  "purple","white","orange","black","pink"
+];
+
+let selected = colors[0];
+
+const palette = document.getElementById("palette");
+colors.forEach(c => {
+  const el = document.createElement("div");
+  el.className = "color";
+  el.style.background = c;
+  el.onclick = () => selected = c;
+  palette.appendChild(el);
+});
+
+const grid = document.getElementById("grid");
+const cards = [];
+
+for (let i = 0; i < 18; i++) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.onclick = () => {
+    card.style.background = selected;
+    highlightPairs();
+  };
+
+  let pressTimer;
+
+  card.addEventListener("touchstart", () => {
+    pressTimer = setTimeout(() => {
+      card.style.background = "linear-gradient(145deg,#222,#000)";
+      highlightPairs();
+    }, 500);
+  });
+
+  card.addEventListener("touchend", () => {
+    clearTimeout(pressTimer);
+  });
+
+  card.oncontextmenu = (e) => {
+    e.preventDefault();
+    card.style.background = "linear-gradient(145deg,#222,#000)";
+    highlightPairs();
+  };
+
+  grid.appendChild(card);
+  cards.push(card);
+}
+
+function highlightPairs() {
+  const map = {};
+
+  cards.forEach(c => {
+    c.classList.remove("highlight");
+    const col = c.style.background;
+    if (!map[col]) map[col] = [];
+    map[col].push(c);
+  });
+
+  Object.values(map).forEach(list => {
+    if (list.length >= 2) {
+      list.forEach(c => c.classList.add("highlight"));
+    }
+  });
+}
+
+function resetGrid() {
+  cards.forEach(c => {
+    c.style.background = "linear-gradient(145deg,#222,#000)";
+    c.classList.remove("highlight");
+  });
+}
+</script>
+
+</body>
+</html>
